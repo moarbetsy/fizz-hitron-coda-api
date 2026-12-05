@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fizz-hitron-coda-api"
+version = "0.1.0"
+description = "Unofficial read-only client for the local web API of Fizz's Hitron CODA-4680 modem"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "moarbetsy" }]
+keywords = ["fizz", "hitron", "coda-4680", "modem", "router", "docsis"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.scripts]
+fizz-modem = "fizz_modem_client:main"
+
+[project.urls]
+Homepage = "https://github.com/moarbetsy/fizz-hitron-coda-api"
+Documentation = "https://github.com/moarbetsy/fizz-hitron-coda-api/blob/main/fizz-modem-api.md"
+Issues = "https://github.com/moarbetsy/fizz-hitron-coda-api/issues"
+
+[tool.setuptools]
+py-modules = ["fizz_modem_client"]

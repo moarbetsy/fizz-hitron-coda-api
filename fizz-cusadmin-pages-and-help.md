@@ -1,6 +1,6 @@
 # Fizz CODA-4680-FIZ — every page: fields, Help text, endpoints
 
-Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts the modem serves. The Help dialog text is Hitron’s and is not copied here: print any page’s Help from your own modem with `python fizz_modem_client.py help <page>` (add `--lang fr` for French). Pages marked **hidden** exist in the firmware but Fizz hides them from the menu; their APIs still answer (see [API reference §2](fizz-modem-api.md#verified-live-facts)).
+Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts the modem serves. The Help dialog text is Hitron’s and is not copied here: print any page’s Help from your own modem with `fizz-modem help <page>` (add `--lang fr` for French). Pages marked **hidden** exist in the firmware but Fizz hides them from the menu; their APIs still answer (see [API reference §2](fizz-modem-api.md#verified-live-facts)).
 
 | Page | Menu path | On Fizz menu | Help | Endpoints |
 |---|---|---|---|---|
@@ -243,7 +243,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Client Already Reserved list | rows: Client Name (disabled), Assign IP (editable), MAC (disabled), Remove |  | `hostName, ipAddr, macAddr` | Editing the IP sets renew='1'. Remove changes only the client list (no request); the change is committed by Save. |
 | DHCP Reservation modal Save Changes / Close | #btnReserApply / dismiss |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_lan`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_lan`
 
 
 **Endpoints**
@@ -274,7 +274,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | (never rendered, inside if(0)) HNAP / USB | button groups | ON \| OFF | `HnapOnOff, UsbOnOff` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_capability`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_capability`
 
 
 **Endpoints**
@@ -308,7 +308,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Manage / Remove (per row) | buttons |  |  | Disabled when origin=='2'. |
 | Pagination | page-number links |  |  | 20 rules per page. A click loads GET /1/Device/Router/PortForward?page=N. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_pf`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_pf`
 
 
 **Endpoints**
@@ -342,7 +342,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Rule Status | button group ON/OFF (name modalruleOnOff) | ON \| OFF (default ON) | `ruleOnOff` |  |
 | Apply / Close (modal), Manage / Remove (row), page links | buttons/links |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_pt`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_pt`
 
 
 **Endpoints**
@@ -371,7 +371,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Connected Devices | button -> modal table (Host Name, IP Address link, MAC Address, Type, Interface, Status) + Refresh + << < > >> |  | `hostName, ip, macAddr, addressSource, connectType, status` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_dmz`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_dmz`
 
 
 **Endpoints**
@@ -400,7 +400,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Proxy Hostname1 / Proxy Hostname2 | text inputs (placeholder 'Host Name') + suffix label |  | `proxyName1, proxyName2` | Optional. /^[a-zA-Z0-9_]{1,127}$/ ('Invalid proxy hostname, only alphanumeric character and '_' is allowed.'). Must differ from each other ('Repeated proxy name is invalid.'). |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_landns`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_landns`
 
 
 **Endpoints**
@@ -452,7 +452,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Guest Login Terms File Upload | file input name=file + 'Upload' button |  |  | Client checks: a file selected ('Please select a file to upload.'), name ends with '.txt' ('Please select a file(*.txt) to upload.'), size < 4096 bytes ('The file is too big.'); confirm 'Uploading the file will overwrite the current terms and…?'. |
 | Save Changes / Cancel / Help | buttons |  |  | Save -> batched POST /1/Device/WiFi/Save; Cancel -> re-GET Radios, SSIDs, WPS, GuestSSID; Help -> #myModal. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help wireless_basic`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help wireless_basic`
 
 
 **Endpoints**
@@ -487,7 +487,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Device Managed | YES/NO buttons | YES \| NO | `managed` | YES + Apply adds/updates the entry; NO + Apply removes it from the list (model.destroy() after unsetting id -> no HTTP request, client-side removal only). Entries opened from Connected Devices default to NO and get hostName '<host>_<mac>' if the hostname already exists. |
 | Save Changes / Cancel / Help | buttons |  |  | Cancel re-GETs Status and rule list. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help wireless_access`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help wireless_access`
 
 
 **Endpoints**
@@ -520,7 +520,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Dead (if(0)) controls | various |  | `bgMode, n_bandwidth, n_coexistence, n_OperatingMode, n_GuardInterval, n_mcs, n_rdg, n_amsdu, n_autoba, n_badecline, tx_stream, rx_stream, wlsDcsOnOff, WMM Configuration button` | Never rendered on this firmware. |
 | Save Changes / Cancel / Help | buttons |  |  | Cancel re-GETs /1/Device/WiFi/Radios/Advanced. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help wireless_advanced`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help wireless_advanced`
 
 
 **Endpoints**
@@ -552,7 +552,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Idle Time | select #selIdelTime (name=idleTime) | 60='1 Minute', 300='5 Minutes', 600='10 Minutes', 1200='20 Minutes', 1800='30 Minutes', 3600='1 Hour', 7200='2 Hours' (seconds) | `idleTime` | Initial value is taken from GET idleTime. admin_management.html:130-138 |
 | Save Changes / Cancel / Help | buttons #btnApply / #cancel / a[href=#myModal] |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_management`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_management`
 
 
 **Endpoints**
@@ -579,7 +579,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Result | div #diagResult |  |  | Shows response 'text' with newlines turned into <br> |
 | Survey Wireless Info (modal #SurveyModal) | table + Refresh button #btnRefresh |  |  | Columns: Channel ID=wlsChannel, SSID=unescape(ssidName), BSSID=bssid, Security=security, Signal(%)=signal, W-MODE=wmode, WPS=wps (extch and nt columns are commented out) |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_diag`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_diag`
 
 
 **Endpoints**
@@ -607,7 +607,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Backup your settings locally | <a class=btn href="/1/Device/Router/Backup"> 'Backup' |  |  | A plain browser navigation/download, not AJAX (admin_backup.html:17) |
 | Restore settings from a local file | input type=file #file name=file + button #Button_Restore 'Restore' |  |  | The file name must end with '.cfg' (case-sensitive lastIndexOf check). Errors: 'Please select a file to upload.' and 'Please select a file(*.cfg) to upload.' A confirm() dialog asks: 'Restoring from backup file will overwrite current settings and…?' |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_backup`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_backup`
 
 
 **Endpoints**
@@ -636,7 +636,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Posix Time zone | read-only |  | `sntpPosixTimeZone` |  |
 | ToD Function / ToD Time Zone | hidden (template if(0)) |  | `todOnOff / todTimeZone` | Never rendered. Option values look like '-5 2 1'. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_timesetting`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_timesetting`
 
 
 **Endpoints**
@@ -659,7 +659,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Disk | table cell |  | `lanAddr, path, shareName` | Rendered as 'file://' + lanAddr + '/' + path + shareName |
 | Action: Eject | button #removeDev per row |  | `removeDev` |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_usb`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_usb`
 
 
 **Endpoints**
@@ -682,7 +682,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Reboot Device | button #reboot (name=reboot) 'Reboot' |  | `reboot` | confirm('Reboot modem?') |
 | Restore Factory Default Settings | button #factoryReset (name=factoryReset) 'Factory Reset' |  | `factoryReset` | confirm('Factory reset will wipe all the settings and restore…?') |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_devreboot`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_devreboot`
 
 
 **Endpoints**
@@ -705,7 +705,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | IP Passthrough Port | toggle buttons 1,2,3,4 (#adminIPPassPort) | 'p1;p2;p3;p4', each '0' or '1' (index = LAN port-1) | `ippassPort` | Port 4 is shown only when wanMode=='docsis_mode'. On CODA-5519 there are 3 ports and port 3 is hidden in ether WAN mode. If the stored string has fewer than 3 parts, a toggle resets it to '0;0;0;0'. |
 | IP Passthrough MAC | list of MAC chips with '-' buttons, plus a text input (placeholder 'Enter the MAC address') and a '+' button | ';'-separated uppercase MACs, maximum 10 | `ippassMac` | Each MAC must match XX:XX:XX:XX:XX:XX hex and must not be all zeros or all FF ($.hitron.checkMacAddress). Duplicates are rejected. Hard-coded error texts: 'The MAC address is wrong.', 'The max number of MAC addresses is 10.', 'The MAC address already exists in the list.' |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_ippass`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_ippass`
 
 
 **Endpoints**
@@ -733,7 +733,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Ident (Custom, firewall ON) | button group Allow/Deny | Allow \| Deny | `customIdent` |  |
 | Ping From WAN | button group Allow/Deny | Allow \| Deny | `extPingEnable` | Applied to every entry (IPv4 and IPv6) in the collection |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_firewall`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_firewall`
 
 
 **Endpoints**
@@ -762,7 +762,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Rule Status | button group ON/OFF (modal name modalruleOnOff; table row name ruleOnOff) | ON \| OFF | `ruleOnOff` |  |
 | Add Rule / Manage / Remove | buttons |  |  | Remove is client-side (model.destroy) until Save |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_inbound`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_inbound`
 
 
 **Endpoints**
@@ -794,7 +794,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Rule Status (trusted) | button group Enabled/Disabled | Enabled \| Disabled | `btnStatus` |  |
 | Add Managed Service / Add Trusted Device | buttons |  |  | Blocked when the list length is greater than 20, so the effective maximum is 21 each ('The rule list has reached the max number.') |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_servicefilter`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_servicefilter`
 
 
 **Endpoints**
@@ -824,7 +824,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Manage Time Start (From hh:mm To hh:mm) | 4 text inputs maxlength=2 |  | `tacStartHour, tacStartMin, tacEndHour, tacEndMin` | Hours 0-23, minutes 0-59, start <= end |
 | Add Managed Device | button #btnAddDevice |  |  | Also auto-loads Connected Devices. Refused when the list length is greater than 20. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_macfilter`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_macfilter`
 
 
 **Endpoints**
@@ -872,7 +872,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Enable | button group ON/OFF per port | ON \| OFF | `power` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_switch`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_switch`
 
 
 **Endpoints**
@@ -899,7 +899,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Force Update Interval | select #ddnsUpdateInterval | 3600=1 Hour, 7200=2 Hours, 86400=1 Day, 172800=2 Days, 604800=1 week, 1209600=2 weeks, 2592000=1 month (seconds) | `ddnsUpdateInterval` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_ddns`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_ddns`
 
 
 **Endpoints**
@@ -926,7 +926,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | (no UI) mask | none |  | `Router_mask` | Client default ''. Not editable. |
 | Save Changes / Add / Help; Manage / Remove per row; Apply / Close in modal | buttons |  |  | Add is blocked at 16 routes ('The rule list has reached the max number.'). |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_route`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_route`
 
 
 **Endpoints**
@@ -948,7 +948,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Device Location | text input maxlength 255 |  | `locationText` | Committed to the model on blur, encoded with JS escape(). Displayed with unescape(). |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_location`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_location`
 
 
 **Endpoints**
@@ -1033,7 +1033,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Cancel | button #btnCancel |  |  | Re-fetches /data/getDocsis.asp |
 | Help | modal #myModal |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_docsis`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_docsis`
 
 
 **Endpoints**
@@ -1075,7 +1075,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Gauge: | div #gauge / #testType |  |  |  |
 | Result: | div #speedResultdiv |  | `speedResult` | '#' in the result string is replaced by <br> |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_speedtest`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_speedtest`
 
 
 **Endpoints**
@@ -1098,7 +1098,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Cancel | button #cancel |  |  | Re-fetches |
 | Help | modal #myModal |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_tr069`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_tr069`
 
 
 **Endpoints**
@@ -1188,7 +1188,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Proxy Hostname1 / 2 | text inputs |  | `proxyName1, proxyName2` | [A-Za-z0-9_]{1,127}, unique. |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_dns`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_dns`
 
 
 **Endpoints**
@@ -1216,7 +1216,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | (never rendered) Channel / Scan Range(start) / Scan Range(end) | selects | MHz values 875-1625; 0=SCAN | `fs_channel, fs_scan_start, fs_scan_end` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_moca`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_moca`
 
 
 **Endpoints**
@@ -1245,7 +1245,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Primary DNS Server (IPv6) | disabled text |  | `Wan6DNS` |  |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help basic_wan`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help basic_wan`
 
 
 **Endpoints**
@@ -1276,7 +1276,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Neighbour | disabled text input |  | `ripNeighborD` | Read-only display. |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help advanced_rip`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help advanced_rip`
 
 
 **Endpoints**
@@ -1302,7 +1302,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | SSID Name / Airtime % (modal rows) | label + text maxlength 3 | 5-100 | `ssid (display, URI-encoded) / ssidatf` | Each value must match /^(\d{1,2}\|100)$/ and be >= 5 ('Please enter the number correctly(5 - 100).'). Modal Apply requires the active band to sum to 100 ('The sum of the ATF in these SSID MUST equal to 100.'); Close reverts to last applied values. |
 | Save Changes / Cancel / Help | buttons |  |  | Save on mtlk requires both bands' SSID sums == 100. |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help wireless_atf`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help wireless_atf`
 
 
 **Endpoints**
@@ -1327,7 +1327,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | DHCP End IP | text |  | `dhcpEndIp` | end!=gateway ('DHCP end IP conflicts with gateway.'), inside subnet ('DHCP end IP isn't in LAN IP address subnet.'). |
 | Save Changes / Cancel / Help | buttons |  |  |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help wireless_ipsetting`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help wireless_ipsetting`
 
 
 **Endpoints**
@@ -1482,7 +1482,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | IP Start / IP End (per row) | text inputs + Remove button |  | `ipStart / ipEndAddr` | IPv4 via $.hitron.checkIpInput (first octet 1-223, middle octets 0-255, last 1-254, no leading zeros). Start must be <= end, and ranges must not overlap (alerts 'Invalid remote IP range.' and 'IP address range is over lap, please check.') |
 | Add range | text #ipstart, #ipend + button #btnAddList |  |  | Placeholder 'IP Address' |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help admin_remote`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help admin_remote`
 
 
 **Endpoints**
@@ -1541,7 +1541,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | NAT Enable | button group Enabled/Disabled | Enabled \| Disabled | `lanif` |  |
 | Interface (hidden row) | 3 toggle buttons SSID1/Ether, SSID2, SSID3 | 3-char bitmap, '1'=selected | `interface` |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_vpn`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_vpn`
 
 
 **Endpoints**
@@ -1587,7 +1587,7 @@ Firmware 7.3.5.1.2b21. Extracted 2026-12-04/05 from the page templates/scripts t
 | Blocked Weekdays | 7 indicator buttons Sun..Sat | '1'=blocked (red) | `blockedWeekdays` |  |
 | Trusted PC List: Device Name / IP Address / Status | table | btnStatus Enabled\|Disabled | `hostname / trustIp / btnStatus` |  |
 
-**Help:** this page has a Help dialog. Print it from your modem: `python fizz_modem_client.py help security_keyword`
+**Help:** this page has a Help dialog. Print it from your modem: `fizz-modem help security_keyword`
 
 
 **Endpoints**

@@ -165,7 +165,7 @@ Typical healthy ranges: downstream power about **−7 to +7 dBmV**, downstream S
 
 ## 6. Help buttons, hidden pages and the API
 
-**Help.** Most setting pages have a **Help** button that opens a "… Setting Guide" dialog. The text lives in `/webpages/lib/dict.js` (English and French). That text is Hitron's, so it isn't copied into this repo. Print any page's Help from your own modem, no login needed: `python fizz_modem_client.py help basic_ddns` (or `help all`, add `--lang fr` for French). [fizz-cusadmin-pages-and-help.md](fizz-cusadmin-pages-and-help.md) says which pages have one. These pages have no Help button:
+**Help.** Most setting pages have a **Help** button that opens a "… Setting Guide" dialog. The text lives in `/webpages/lib/dict.js` (English and French). That text is Hitron's, so it isn't copied into this repo. Print any page's Help from your own modem, no login needed: `fizz-modem help basic_ddns` (or `help all`, add `--lang fr` for French). [fizz-cusadmin-pages-and-help.md](fizz-cusadmin-pages-and-help.md) says which pages have one. These pages have no Help button:
 - the three Status pages;
 - **VPN Passthrough** (its button is commented out in the page template);
 - the hidden DOCSIS, MoCA, MTA and log pages.

@@ -2,19 +2,23 @@
 """Minimal client for the Hitron CODA-4680-FIZ (Fizz) local web API.
 
 Standard library only. Read-only by default. See fizz-modem-api.md for every endpoint.
+Install: python -m pip install git+https://github.com/moarbetsy/fizz-hitron-coda-api
+(or run this file directly: python fizz_modem_client.py ...)
 
-    python fizz_modem_client.py endpoints                 # list known read endpoints
-    python fizz_modem_client.py get /1/Device/CM/DsInfo   # one endpoint (prompts for the password)
-    python fizz_modem_client.py dump -o modem-dump.json   # every read-safe endpoint, secrets redacted
-    python fizz_modem_client.py dump --raw                # ... without redaction (contains Wi-Fi keys!)
-    python fizz_modem_client.py help                      # pages that have a Help button (no login)
-    python fizz_modem_client.py help basic_ddns --lang fr # that page's Help text, read from your modem
+    fizz-modem endpoints                  # list known read endpoints (no login)
+    fizz-modem get /1/Device/CM/DsInfo    # one or more endpoints (prompts for the password)
+    fizz-modem dump -o modem-dump.json    # every read-safe endpoint, secrets redacted
+    fizz-modem dump --raw                 # ... without redaction (contains Wi-Fi keys!)
+    fizz-modem help                       # pages that have a Help button (no login)
+    fizz-modem help basic_ddns --lang fr  # that page's Help text, read from your modem
 
 The password is read with getpass (or the FIZZ_PASSWORD environment variable) and never stored.
 Writes are refused unless FizzModem(allow_writes=True); dangerous endpoints also need confirm=<path>.
 Firmware verified: 7.3.5.1.2b21 (API 1.12.1). Writes were NOT tested against a live unit.
 """
 from __future__ import annotations
+
+__version__ = "0.1.0"
 
 import argparse
 import codecs
@@ -359,13 +363,15 @@ def page_help(host: str, page: str, lang: str = "en", strings: dict | None = Non
     return "\n\n".join(p for p in parts if p)
 
 
-def _cli(argv=None) -> int:
+def main(argv=None) -> int:
+    """Command-line entry point (installed as `fizz-modem`)."""
     if hasattr(sys.stdout, "reconfigure"):  # Windows: UTF-8 when redirected, never crash on a console
         if sys.stdout.isatty():
             sys.stdout.reconfigure(errors="replace")
         else:
             sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     ap.add_argument("--host", default=os.environ.get("FIZZ_HOST", DEFAULT_HOST))
     ap.add_argument("--user", default=os.environ.get("FIZZ_USER", "cusadmin"))
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -433,5 +439,7 @@ def _cli(argv=None) -> int:
     return 0
 
 
+_cli = main  # backward-compatible name
+
 if __name__ == "__main__":
-    sys.exit(_cli())
+    sys.exit(main())

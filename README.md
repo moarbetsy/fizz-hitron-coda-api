@@ -14,22 +14,37 @@ The modem's admin page at `http://192.168.0.1` (user `cusadmin`) is a JavaScript
 | [`fizz-modem-api.md`](fizz-modem-api.md) | Full API reference: login, CSRF token, request encoding, error codes, and **153 operations on 117 paths** with request and response fields. |
 | [`fizz-modem-openapi.json`](fizz-modem-openapi.json) | The same API as an OpenAPI 3.0 spec for Postman, Insomnia or code generators. |
 | [`fizz-cusadmin-pages-and-help.md`](fizz-cusadmin-pages-and-help.md) | Every admin page (28 on Fizz's menu, 25 hidden): fields, options, validation rules, the API key behind each field, and the endpoints it calls. |
-| [`fizz_modem_client.py`](fizz_modem_client.py) | Python client: log in, read any endpoint, dump everything with secrets redacted, print a page's Help text. |
+| [`fizz_modem_client.py`](fizz_modem_client.py) | Python client, installed as the `fizz-modem` command: log in, read any endpoint, dump everything with secrets redacted, print a page's Help text. |
 
-## Quick start
+## Install
 
-You need Python 3.8 or newer, and a computer connected to the modem by Wi-Fi or Ethernet.
+You need [Python](https://www.python.org/downloads/) 3.9 or newer, and a computer connected to the modem by Wi-Fi or Ethernet. The client has no dependencies.
 
 ```sh
-python fizz_modem_client.py endpoints              # list the read endpoints (no login)
-python fizz_modem_client.py get cm_dsinfo          # one endpoint, by name...
-python fizz_modem_client.py get /1/Device/CM/Version wifi_radios   # ...or by path; several per login
-python fizz_modem_client.py dump -o modem.json     # every read endpoint, secrets redacted
-python fizz_modem_client.py help basic_ddns        # a page's Help text, read from your modem
-python fizz_modem_client.py help all --lang fr     # every Help dialog, in French
+python -m pip install git+https://github.com/moarbetsy/fizz-hitron-coda-api
 ```
 
-The client asks for the `cusadmin` password at a hidden prompt and never stores it. Set `FIZZ_PASSWORD` to skip the prompt in scripts, and `--host` (or `FIZZ_HOST`) if your modem isn't at `192.168.0.1`.
+That gives you a `fizz-modem` command that works from any folder. Check it with `fizz-modem --version`.
+
+- **Update:** run the same command with `--force-reinstall`, which always fetches the latest version from GitHub.
+- **Uninstall:** `python -m pip uninstall fizz-hitron-coda-api`.
+- **Keep it isolated:** `pipx install git+https://github.com/moarbetsy/fizz-hitron-coda-api` works too, if you use [pipx](https://pipx.pypa.io).
+- **Without installing:** clone the repo or download [`fizz_modem_client.py`](fizz_modem_client.py), then run `python fizz_modem_client.py ...` from its folder.
+
+On Windows, if `fizz-modem` isn't found after installing, pip's warning names the `Scripts` folder to add to your PATH. You can also run `python -m fizz_modem_client ...` instead.
+
+## Use
+
+```sh
+fizz-modem endpoints                              # list the read endpoints (no login)
+fizz-modem get cm_dsinfo                          # one endpoint, by name...
+fizz-modem get /1/Device/CM/Version wifi_radios   # ...or by path; several per login
+fizz-modem dump -o modem.json                     # every read endpoint, secrets redacted
+fizz-modem help basic_ddns                        # a page's Help text, read from your modem
+fizz-modem help all --lang fr                     # every Help dialog, in French
+```
+
+It asks for the `cusadmin` password at a hidden prompt and never stores it. Set `FIZZ_PASSWORD` to skip the prompt in scripts. If your modem isn't at `192.168.0.1`, use `--host` (or `FIZZ_HOST`); options like `--host` go before the command, as in `fizz-modem --host http://192.168.0.1 dump`.
 
 From Python:
 
@@ -85,7 +100,7 @@ Tested on a Fizz **CODA-4680-FIZ**, hardware 2A, firmware **7.3.5.1.2b21** (API 
 
 ## Help text
 
-Most admin pages have a **Help** button. That text belongs to Hitron, so it isn't copied here. `python fizz_modem_client.py help <page>` prints it from your own modem, which serves it without a login. Run `help` with no page name to list the pages.
+Most admin pages have a **Help** button. That text belongs to Hitron, so it isn't copied here. `fizz-modem help <page>` prints it from your own modem, which serves it without a login. Run `fizz-modem help` with no page name to list the pages.
 
 ## How this was made
 
