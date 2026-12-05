@@ -1,0 +1,13 @@
+# Output from the client: may contain your network's data even when redacted
+*dump*.json
+get-test*.json
+*.raw.json
+help-*.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
